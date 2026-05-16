@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Papelaria Da Esquina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --verde: #1D9E75;
+      --verde-escuro: #0F6E56;
+      --laranja: #D85A30;
+      --azul-info: #185FA5;
+      --azul-info-bg: #E6F1FB;
+      --azul-info-border: #B5D4F4;
+      --verde-bg: #EAF3DE;
+      --verde-text: #3B6D11;
+      --fundo: #FAF9F6;
+      --fundo-card: #FFFFFF;
+      --fundo-sec: #F2EFE9;
+      --texto: #1a1a1a;
+      --texto-sec: #6b6760;
+      --texto-ter: #a09d99;
+      --borda: #E0DDD7;
+      --borda-hover: #c8c5bf;
+      --sombra: 0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--fundo);
+      color: var(--texto);
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    .header {
+      background: var(--fundo-card);
+      border-bottom: 1px solid var(--borda);
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo-area { display: flex; align-items: center; gap: 10px; }
+    .logo-icon { font-size: 26px; }
+    .logo-text { font-family: 'Lora', serif; font-size: 20px; font-weight: 600; color: var(--texto); line-height: 1.1; }
+    .logo-sub { font-size: 11px; color: var(--texto-sec); font-weight: 300; letter-spacing: 0.04em; }
+    .cart-btn {
+      background: var(--texto);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 9px 18px;
+      cursor: pointer;
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .cart-btn:hover { background: #333; }
+    .cart-btn:active { transform: scale(0.97); }
+    .cart-badge {
+      background: var(--laranja);
+      color: white;
+      border-radius: 50%;
+      width: 20px; height: 20px;
+      font-size: 11px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 600;
+    }
+    .cart-badge.hidden { display: none; }
+
+    /* HERO */
+    .hero {
+      background: var(--fundo-sec);
+      padding: 2rem 1.5rem 1.5rem;
+      border-bottom: 1px solid var(--borda);
+    }
+    .hero h1 { font-family: 'Lora', serif; font-size: 26px; font-weight: 600; margin-bottom: 4px; }
+    .hero p { font-size: 14px; color: var(--texto-sec); font-weight: 300; }
+
+    /* NAV CATEGORIAS */
+    .nav-cats {
+      display: flex;
+      gap: 8px;
+      padding: 1rem 1.5rem;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--borda);
+      background: var(--fundo-card);
+      scrollbar-width: none;
+    }
+    .nav-cats::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      white-space: nowrap;
+      background: none;
+      border: 1px solid var(--borda);
+      border-radius: 50px;
+      padding: 6px 16px;
+      cursor: pointer;
+      font-size: 13px;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--texto-sec);
+      transition: all 0.15s;
+    }
+    .cat-btn:hover { border-color: var(--borda-hover); color: var(--texto); }
+    .cat-btn.active { background: var(--texto); color: white; border-color: var(--texto); }
+
+    /* GRID PRODUTOS */
+    .section-label {
+      padding: 1.25rem 1.5rem 0.5rem;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--texto-sec);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+      padding: 0.5rem 1.5rem 2rem;
+    }
+    .product-card {
+      background: var(--fundo-card);
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: box-shadow 0.2s, border-color 0.2s, transform 0.15s;
+      cursor: default;
+    }
+    .product-card:hover { box-shadow: var(--sombra); border-color: var(--borda-hover); transform: translateY(-1px); }
+    .product-emoji {
+      background: var(--fundo-sec);
+      height: 96px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 44px;
+    }
+    .product-body { padding: 12px; }
+    .product-name { font-size: 13px; font-weight: 500; line-height: 1.35; margin-bottom: 4px; }
+    .product-price { font-size: 15px; font-weight: 600; color: var(--verde-text); font-family: 'Lora', serif; margin-bottom: 10px; }
+    .add-btn {
+      width: 100%;
+      background: none;
+      border: 1px solid var(--borda);
+      border-radius: 8px;
+      padding: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--texto);
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      transition: all 0.15s;
+    }
+    .add-btn:hover { background: var(--fundo-sec); border-color: var(--borda-hover); }
+    .add-btn.added { background: var(--verde-bg); border-color: var(--verde); color: var(--verde-text); }
+
+    /* CARRINHO */
+    .cart-view { display: none; }
+    .cart-view.visible { display: block; }
+    .catalog-view { }
+    .catalog-view.hidden { display: none; }
+
+    .cart-header {
+      padding: 1.25rem 1.5rem 0;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .back-btn {
+      background: none; border: none; cursor: pointer;
+      font-size: 13px; color: var(--texto-sec);
+      font-family: 'DM Sans', sans-serif;
+      display: flex; align-items: center; gap: 4px; padding: 0;
+    }
+    .back-btn:hover { color: var(--texto); }
+    .cart-title { font-family: 'Lora', serif; font-size: 22px; font-weight: 600; padding: 0.5rem 1.5rem 0; }
+
+    .cart-items { padding: 0.75rem 1.5rem; }
+    .cart-empty {
+      text-align: center; color: var(--texto-sec);
+      padding: 3rem 1rem; font-size: 14px; line-height: 1.7;
+    }
+    .cart-empty-icon { font-size: 40px; display: block; margin-bottom: 10px; }
+
+    .cart-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--borda);
+    }
+    .ci-emoji { font-size: 28px; min-width: 36px; text-align: center; }
+    .ci-info { flex: 1; }
+    .ci-name { font-size: 14px; font-weight: 500; line-height: 1.3; margin-bottom: 2px; }
+    .ci-price { font-size: 12px; color: var(--texto-sec); }
+    .qty-ctrl { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      background: var(--fundo-sec); border: 1px solid var(--borda);
+      border-radius: 6px; width: 28px; height: 28px;
+      cursor: pointer; font-size: 16px; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--texto); font-family: 'DM Sans', sans-serif;
+      transition: background 0.15s;
+    }
+    .qty-btn:hover { background: var(--borda); }
+    .qty-num { font-size: 14px; font-weight: 500; min-width: 20px; text-align: center; }
+
+    /* RESUMO TOTAL */
+    .cart-summary {
+      margin: 1rem 1.5rem;
+      background: var(--fundo-card);
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+    .summary-row {
+      display: flex; justify-content: space-between;
+      font-size: 14px; color: var(--texto-sec); margin-bottom: 8px;
+    }
+    .summary-total {
+      display: flex; justify-content: space-between;
+      font-size: 18px; font-weight: 600;
+      font-family: 'Lora', serif; color: var(--texto);
+      padding-top: 8px; border-top: 1px solid var(--borda);
+    }
+
+    .finalizar-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: calc(100% - 3rem); margin: 0.75rem 1.5rem;
+      background: var(--verde);
+      color: white; border: none; border-radius: 12px;
+      padding: 15px; font-size: 16px; font-weight: 500;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .finalizar-btn:hover { background: var(--verde-escuro); }
+    .finalizar-btn:active { transform: scale(0.98); }
+
+    .info-note {
+      margin: 0 1.5rem 2rem;
+      background: var(--azul-info-bg);
+      border: 1px solid var(--azul-info-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px; color: var(--azul-info);
+      line-height: 1.5;
+      display: flex; gap: 8px; align-items: flex-start;
+    }
+    .info-note svg { flex-shrink: 0; margin-top: 1px; }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 12px;
+      color: var(--texto-ter);
+      border-top: 1px solid var(--borda);
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo-area">
+    <span class="logo-icon">✏️</span>
+    <div>
+      <div class="logo-text">Papelaria Da Esquina</div>
+      <div class="logo-sub">Material escolar 2025</div>
+    </div>
+  </div>
+  <button class="cart-btn" onclick="toggleCart()">
+    🛒 Carrinho
+    <span class="cart-badge hidden" id="cart-count">0</span>
+  </button>
+</header>
+
+<!-- CATÁLOGO -->
+<div class="catalog-view" id="catalog-view">
+  <div class="hero">
+    <h1>O nosso catálogo</h1>
+    <p>Escolhe os produtos, adiciona ao carrinho e finaliza o pedido.</p>
+  </div>
+
+  <nav class="nav-cats">
+    <button class="cat-btn active" onclick="filterCat('all', this)">🗂️ Todos</button>
+    <button class="cat-btn" onclick="filterCat('agendas', this)">📅 Agendas e Calendários</button>
+    <button class="cat-btn" onclick="filterCat('cadernos', this)">📓 Cadernos e Blocos</button>
+    <button class="cat-btn" onclick="filterCat('desenho', this)">🎨 Material de Desenho</button>
+  </nav>
+
+  <p class="section-label" id="section-label">Todos os produtos</p>
+  <div class="products-grid" id="products-grid"></div>
+
+  <footer class="footer">Papelaria Da Esquina &mdash; Material Escolar 2025</footer>
+</div>
+
+<!-- CARRINHO -->
+<div class="cart-view" id="cart-view">
+  <div class="cart-header">
+    <button class="back-btn" onclick="toggleCart()">← Voltar ao catálogo</button>
+  </div>
+  <div class="cart-title">O teu carrinho</div>
+  <div class="cart-items" id="cart-items"></div>
+  <div id="cart-footer"></div>
+</div>
+
+<script>
+  // ─── CONFIGURAÇÃO ──────────────────────────────────────────────
+  // Para receber os pedidos: substitui pelo link do teu Google Form
+  const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdbn_9K1nT-yZoMC5AYdEch82tRIaYMKw4TMy03Sh0PItKnKA/viewform';
+  const ENTRY_RESUMO = 'entry.1916690495';
+
+  // ─── PRODUTOS ──────────────────────────────────────────────────
+  // Para editar: altera nome, preco, cat ou emoji
+  // Categorias disponíveis: 'agendas' | 'cadernos' | 'desenho'
+  const PRODUTOS = [
+    { id:1,  nome:'Agenda Paisagens de Portugal',             preco:3.90,  cat:'agendas',  emoji:'🗺️' },
+    { id:2,  nome:'Agenda Azulejos',                          preco:2.10,  cat:'agendas',  emoji:'🔷' },
+    { id:3,  nome:'Agenda de Bolso',                          preco:2.10,  cat:'agendas',  emoji:'👜' },
+    { id:4,  nome:'Agenda Estreita',                          preco:2.50,  cat:'agendas',  emoji:'📒' },
+    { id:5,  nome:'Agenda A5',                                preco:4.90,  cat:'agendas',  emoji:'📅' },
+    { id:6,  nome:'Calendário de Mesa',                       preco:2.40,  cat:'agendas',  emoji:'🗓️' },
+    { id:7,  nome:'Caderno Colorido Espiral A5 Quadriculado', preco:1.40,  cat:'cadernos', emoji:'📓' },
+    { id:8,  nome:'Caderno Ambar Espiral A5 Quadriculado',    preco:1.50,  cat:'cadernos', emoji:'📔' },
+    { id:9,  nome:'Caderno Universitário A5 Quadriculado',    preco:1.80,  cat:'cadernos', emoji:'📒' },
+    { id:10, nome:'Avental para Pinturas de Criança',         preco:10.50, cat:'desenho',  emoji:'🧑‍🎨' },
+    { id:11, nome:'Guaches Giotto (5 cores)',                 preco:6.50,  cat:'desenho',  emoji:'🎨' },
+    { id:12, nome:'Paleta Plástica',                          preco:1.00,  cat:'desenho',  emoji:'🖌️' },
+    { id:13, nome:'Lápis de Cor',                             preco:2.10,  cat:'desenho',  emoji:'🖍️' },
+    { id:14, nome:'Lápis de Cor MAPED',                       preco:4.90,  cat:'desenho',  emoji:'✏️' },
+    { id:15, nome:'Conjunto de Réguas',                       preco:2.50,  cat:'desenho',  emoji:'📐' },
+  ];
+
+  const CAT_LABELS = {
+    all: 'Todos os produtos',
+    agendas: 'Agendas e Calendários',
+    cadernos: 'Cadernos e Blocos',
+    desenho: 'Material de Desenho',
+  };
+
+  // ─── ESTADO ────────────────────────────────────────────────────
+  let cart = [];
+  let catAtual = 'all';
+
+  // ─── RENDER PRODUTOS ───────────────────────────────────────────
+  function renderProducts(cat) {
+    const lista = cat === 'all' ? PRODUTOS : PRODUTOS.filter(p => p.cat === cat);
+    document.getElementById('section-label').textContent = CAT_LABELS[cat] || '';
+    document.getElementById('products-grid').innerHTML = lista.map(p => {
+      const inCart = cart.find(c => c.id === p.id);
+      return `<div class="product-card">
+        <div class="product-emoji">${p.emoji}</div>
+        <div class="product-body">
+          <div class="product-name">${p.nome}</div>
+          <div class="product-price">€${p.preco.toFixed(2)}</div>
+          <button class="add-btn ${inCart ? 'added' : ''}" onclick="addCart(${p.id})">
+            ${inCart ? '✓ No carrinho' : '+ Adicionar'}
+          </button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function filterCat(cat, btn) {
+    catAtual = cat;
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProducts(cat);
+  }
+
+  // ─── CARRINHO ──────────────────────────────────────────────────
+  function addCart(id) {
+    const p = PRODUTOS.find(x => x.id === id);
+    const ex = cart.find(c => c.id === id);
+    if (ex) ex.qty += 1; else cart.push({ ...p, qty: 1 });
+    updateBadge();
+    renderProducts(catAtual);
+  }
+
+  function changeQty(id, delta) {
+    const item = cart.find(c => c.id === id);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+    updateBadge();
+    renderCart();
+  }
+
+  function updateBadge() {
+    const total = cart.reduce((s, c) => s + c.qty, 0);
+    const badge = document.getElementById('cart-count');
+    badge.textContent = total;
+    badge.classList.toggle('hidden', total === 0);
+  }
+
+  function toggleCart() {
+    const catalog = document.getElementById('catalog-view');
+    const cartView = document.getElementById('cart-view');
+    if (cartView.classList.contains('visible')) {
+      cartView.classList.remove('visible');
+      catalog.classList.remove('hidden');
+    } else {
+      renderCart();
+      catalog.classList.add('hidden');
+      cartView.classList.add('visible');
+    }
+  }
+
+  function renderCart() {
+    const el = document.getElementById('cart-items');
+    const footer = document.getElementById('cart-footer');
+
+    if (cart.length === 0) {
+      el.innerHTML = `<div class="cart-empty">
+        <span class="cart-empty-icon">🛒</span>
+        O carrinho está vazio.<br>Volta ao catálogo e adiciona produtos.
+      </div>`;
+      footer.innerHTML = '';
+      return;
+    }
+
+    el.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <div class="ci-emoji">${item.emoji}</div>
+        <div class="ci-info">
+          <div class="ci-name">${item.nome}</div>
+          <div class="ci-price">€${item.preco.toFixed(2)} × ${item.qty} = €${(item.preco * item.qty).toFixed(2)}</div>
+        </div>
+        <div class="qty-ctrl">
+          <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+        </div>
+      </div>`).join('');
+
+    const total = cart.reduce((s, c) => s + c.preco * c.qty, 0);
+    const artigos = cart.reduce((s, c) => s + c.qty, 0);
+
+    footer.innerHTML = `
+      <div class="cart-summary">
+        <div class="summary-row"><span>Artigos</span><span>${artigos}</span></div>
+        <div class="summary-total"><span>Total</span><span>€${total.toFixed(2)}</span></div>
+      </div>
+      <button class="finalizar-btn" onclick="finalizarPedido()">
+        ✅ Finalizar pedido
+      </button>
+      <div class="info-note">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Vais ser redirecionado para um formulário. Os produtos já aparecem preenchidos — só precisas de colocar o teu nome, telefone e morada.
+      </div>`;
+  }
+
+  function finalizarPedido() {
+    const total = cart.reduce((s, c) => s + c.preco * c.qty, 0);
+    const resumo = cart
+      .map(c => `${c.nome} x${c.qty} = €${(c.preco * c.qty).toFixed(2)}`)
+      .join('\n') + `\n\nTOTAL: €${total.toFixed(2)}`;
+    const url = `${FORM_URL}?usp=pp_url&${ENTRY_RESUMO}=${encodeURIComponent(resumo)}`;
+    window.open(url, '_blank');
+  }
+
+  // ─── INIT ──────────────────────────────────────────────────────
+  renderProducts('all');
+</script>
+</body>
+</html>
